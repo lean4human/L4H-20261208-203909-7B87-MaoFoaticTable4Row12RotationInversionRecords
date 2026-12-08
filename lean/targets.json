@@ -24,6 +24,30 @@
           "value": "指定函数在每个置换处给出记录数之差。沿旋转–求逆 Foatic 作用的任一轨道求和，两类记录数的轨道平均值相等。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the unique empty words agree and both counts vanish. At n = 1 the only label is a record in both directions and both differences vanish.",
+        "correspondence": {
+          "conclusion": "For each input, L(p) − M(p) = L(p) − L(I(u)). The proposed function is the positive count L and the constant is zero.",
+          "correspondence": "Adding one to the Lean labels preserves strict order and commutes with reversal of label order. The Foata word comparison and pinned inverse laws imply existence and uniqueness of the intermediate u at positive sizes. At size zero the words are empty.",
+          "definitions": "Write each cycle from its largest entry, list the cycles by increasing maxima, concatenate their words, and retain fixed points as one-letter cycles. Apply F, then Q², then F⁻¹, then inversion I. The word equality specifies u = F⁻¹(Q²(F(p))). The final argument of L is u.symm. L counts positions larger in value than all earlier positions. M counts positions smaller in value than all later positions. Lean takes both cardinalities in the integers.",
+          "hypotheses": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+          "reviewer": "site-review-rtBAhyTWPhkme3CcB8cCioDLiYNOEGGyB88I86uIFhA",
+          "scope": "The target fixes the function and asserts the pointwise identity at every size. Row 13 changes the outer map to Q² and gives the same L statistic on the output. Rows 10 and 11 use excedance counts and constant n. https://arxiv.org/html/2610.40882v1#S7.T4.3.14",
+          "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7, Table 4 row 12 and caption, printed and PDF p. 36. https://arxiv.org/html/2610.40882v1#S7.T4.3.13"
+        },
+        "dependencies": "The Lean proof identifies the frozen word with canonicalWord and uses label_inverseAt and inverseAt_foataForward to relate a downward edge to an adjacent descent. Both inverse laws identify the word relation with the specified intermediate permutation. https://github.com/the-omega-institute/trureturing/blob/0f32282effa807a75103fd2a4049cebab2bf2f71/D5/S3/Combinatorics/FundamentalBijection/MaoFoatic.lean#L302-L420",
+        "domains": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+        "evidence": {
+          "audit_sha256": "3321ff9941bff46dc630f7f1329240806d7238f80883fed620cdf65de97dec3b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80f05d6fb3b7a78497d16d81731ad455a346a42a29747bc2240c33ab6c749224"
+        },
+        "nonvacuity": "On one-based labels p = 231 gives F(p) = 312 and Q²(F(p)) = 231. The inverse Foata word gives u = 321. Here L(p) = 2, M(p) = 1, L(I(u)) = 1, and both differences are 1.",
+        "preparer": "site-publication-974c88711875a37a6f2db8a75787951101a0fabc",
+        "reviewer": "site-review-rtBAhyTWPhkme3CcB8cCioDLiYNOEGGyB88I86uIFhA",
+        "source_sha256": "ce6f6e386ef6b5e66f12823bb8eba209b2443b276bb697e2b3dadf0345eeb7df",
+        "target_digest": "d2baf795d77c6edc97997c18d5de68ff5c68e477e924c301ebc3aa53343f9151"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "974c88711875a37a6f2db8a75787951101a0fabc",
         "sha256": "ce6f6e386ef6b5e66f12823bb8eba209b2443b276bb697e2b3dadf0345eeb7df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2baf795d77c6edc97997c18d5de68ff5c68e477e924c301ebc3aa53343f9151"
     }
   }

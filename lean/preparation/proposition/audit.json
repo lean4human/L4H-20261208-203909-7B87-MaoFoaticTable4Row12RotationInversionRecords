@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the unique empty words agree and both counts vanish. At n = 1 the only label is a record in both directions and both differences vanish.",
+      "clause": "domain",
+      "conclusion": "For each input, L(p) − M(p) = L(p) − L(I(u)). The proposed function is the positive count L and the constant is zero.",
+      "definitions": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+      "dependencies": "Definition 2.2 defines the domain with n ≥ 0. Fin n uses indices from zero through n − 1, so adding one identifies the ordered labels of both models.",
+      "hypotheses": "The input is an arbitrary permutation. The canonical-word relation names the uniquely determined intermediate u for every p.",
+      "nonvacuity": "On one-based labels p = 231 gives F(p) = 312 and Q²(F(p)) = 231. The inverse Foata word gives u = 321. Here L(p) = 2, M(p) = 1, L(I(u)) = 1, and both differences are 1.",
+      "quantifiers": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+      "scope_and_credit": "Peter Mao is the sole author of arXiv:2610.40882v1. He proposes the two functions in Table 4 and proves the right-to-left minimum invariance in Proposition 5.8 of the same version. TrureTuring supplies the pinned Foata definitions and lemmas. The independently compiled Solution.lean formalizes the complete pointwise result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the unique empty words agree and both counts vanish. At n = 1 the only label is a record in both directions and both differences vanish.",
+      "clause": "canonical-foata",
+      "conclusion": "For each input, L(p) − M(p) = L(p) − L(I(u)). The proposed function is the positive count L and the constant is zero.",
+      "definitions": "Write each cycle from its largest entry, list the cycles by increasing maxima, concatenate their words, and retain fixed points as one-letter cycles.",
+      "dependencies": "Definitions 2.4 and 2.9 define cycle orientation and forward and inverse Foata. SameCycle finds the cycle maximum and toList follows the permutation around each nonsingleton cycle.",
+      "hypotheses": "The input is an arbitrary permutation. The canonical-word relation names the uniquely determined intermediate u for every p.",
+      "nonvacuity": "On one-based labels p = 231 gives F(p) = 312 and Q²(F(p)) = 231. The inverse Foata word gives u = 321. Here L(p) = 2, M(p) = 1, L(I(u)) = 1, and both differences are 1.",
+      "quantifiers": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+      "scope_and_credit": "Peter Mao is the sole author of arXiv:2610.40882v1. He proposes the two functions in Table 4 and proves the right-to-left minimum invariance in Proposition 5.8 of the same version. TrureTuring supplies the pinned Foata definitions and lemmas. The independently compiled Solution.lean formalizes the complete pointwise result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the unique empty words agree and both counts vanish. At n = 1 the only label is a record in both directions and both differences vanish.",
+      "clause": "rotation-and-inversion",
+      "conclusion": "For each input, L(p) − M(p) = L(p) − L(I(u)). The proposed function is the positive count L and the constant is zero.",
+      "definitions": "Apply F, then Q², then F⁻¹, then inversion I. The word equality specifies u = F⁻¹(Q²(F(p))). The final argument of L is u.symm.",
+      "dependencies": "Definitions 2.10–2.11 give the operator order. List.reverse moves positions and map Fin.rev complements labels. The pinned Foata inverse laws show the word condition determines u.",
+      "hypotheses": "The input is an arbitrary permutation. The canonical-word relation names the uniquely determined intermediate u for every p.",
+      "nonvacuity": "On one-based labels p = 231 gives F(p) = 312 and Q²(F(p)) = 231. The inverse Foata word gives u = 321. Here L(p) = 2, M(p) = 1, L(I(u)) = 1, and both differences are 1.",
+      "quantifiers": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+      "scope_and_credit": "Peter Mao is the sole author of arXiv:2610.40882v1. He proposes the two functions in Table 4 and proves the right-to-left minimum invariance in Proposition 5.8 of the same version. TrureTuring supplies the pinned Foata definitions and lemmas. The independently compiled Solution.lean formalizes the complete pointwise result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the unique empty words agree and both counts vanish. At n = 1 the only label is a record in both directions and both differences vanish.",
+      "clause": "record-counts",
+      "conclusion": "For each input, L(p) − M(p) = L(p) − L(I(u)). The proposed function is the positive count L and the constant is zero.",
+      "definitions": "L counts positions larger in value than all earlier positions. M counts positions smaller in value than all later positions. Lean takes both cardinalities in the integers.",
+      "dependencies": "Definitions 2.6–2.7 give strict order comparisons at earlier and later positions. A position and its value determine one another because p is bijective.",
+      "hypotheses": "The input is an arbitrary permutation. The canonical-word relation names the uniquely determined intermediate u for every p.",
+      "nonvacuity": "On one-based labels p = 231 gives F(p) = 312 and Q²(F(p)) = 231. The inverse Foata word gives u = 321. Here L(p) = 2, M(p) = 1, L(I(u)) = 1, and both differences are 1.",
+      "quantifiers": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+      "scope_and_credit": "Peter Mao is the sole author of arXiv:2610.40882v1. He proposes the two functions in Table 4 and proves the right-to-left minimum invariance in Proposition 5.8 of the same version. TrureTuring supplies the pinned Foata definitions and lemmas. The independently compiled Solution.lean formalizes the complete pointwise result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the unique empty words agree and both counts vanish. At n = 1 the only label is a record in both directions and both differences vanish.",
+      "clause": "row-twelve-equation",
+      "conclusion": "For each input, L(p) − M(p) = L(p) − L(I(u)). The proposed function is the positive count L and the constant is zero.",
+      "definitions": "For each input, L(p) − M(p) = L(p) − L(I(u)). The proposed function is the positive count L and the constant is zero.",
+      "dependencies": "Lemma 4.1 Eq. (1) fixes the order of the difference. In Table 4 the underline arrow in the function column encodes record direction. Proposition 5.8 and the inversion record bijection give the equality at every size.",
+      "hypotheses": "The input is an arbitrary permutation. The canonical-word relation names the uniquely determined intermediate u for every p.",
+      "nonvacuity": "On one-based labels p = 231 gives F(p) = 312 and Q²(F(p)) = 231. The inverse Foata word gives u = 321. Here L(p) = 2, M(p) = 1, L(I(u)) = 1, and both differences are 1.",
+      "quantifiers": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+      "scope_and_credit": "Peter Mao is the sole author of arXiv:2610.40882v1. He proposes the two functions in Table 4 and proves the right-to-left minimum invariance in Proposition 5.8 of the same version. TrureTuring supplies the pinned Foata definitions and lemmas. The independently compiled Solution.lean formalizes the complete pointwise result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80f05d6fb3b7a78497d16d81731ad455a346a42a29747bc2240c33ab6c749224",
+  "repository": "lean4human/L4H-20261208-203909-7B87-MaoFoaticTable4Row12RotationInversionRecords",
+  "reviewer_operation": "site-review-rtBAhyTWPhkme3CcB8cCioDLiYNOEGGyB88I86uIFhA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and canonical target preserve the permutation domain, both record directions, Foata's convention, the order of the action, the positive function L, and c = 0. The caption reports exact checks at sizes 4 through 7. Proposition 5.8 applied to F(p) gives M(u) = M(p). Every label below u(i) occurs before i exactly when i is a right-to-left minimum of u, so i ↦ u(i) bijects these records with the left-to-right maxima of I(u). Thus L(I(u)) = M(u), which proves the entire row 12 identity. Reverse-complementation sends the same right-to-left minima to left-to-right maxima via i ↦ n + 1 − i. Row 13 therefore has exactly the same pointwise equation. This same-version derivation supports the written-result registration while preserving the original conjecture citation. The complete Lean proof checks against the exact frozen proposition.",
+  "source_digest": "ce6f6e386ef6b5e66f12823bb8eba209b2443b276bb697e2b3dadf0345eeb7df",
+  "target_id": "proposition"
+}

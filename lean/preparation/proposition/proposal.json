@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 0$ be an integer and let $\\pi\\in S_n$ be a permutation of $[n]=\\{1,\\ldots,n\\}$.",
+      "id": "domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Perm (Fin n)),\n    maoRow12FoataWord u = (maoRow12FoataWord p).reverse.map Fin.rev →\n      maoRow12Lmax p - maoRow12Rmin p = maoRow12Lmax p - maoRow12Lmax u.symm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write each cycle with its largest label first, including singleton cycles. Order the cycles by increasing largest label and erase the parentheses to obtain the Foata bijection $F$. Its inverse cuts a one-line word just before each left-to-right maximum. Let $Q^2$ reverse the one-line word and replace each value $a$ by $n+1-a$. Let $I$ take the inverse of a permutation. The ordered action is\n$$\n\\tau=I\\circ F^{-1}\\circ Q^2\\circ F.\n$$",
+      "id": "canonical-foata",
+      "lean_fragment": "/-- The representative of a cycle is its largest label. -/\ndef maoRow12CycleMax {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : Prop :=\n  ∀ y, p.SameCycle x y → y ≤ x\n\ninstance {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : Decidable (maoRow12CycleMax p x) := by\n  unfold maoRow12CycleMax\n  infer_instance\n\n/-- The cycle starting at the given label, including singleton cycles. -/\ndef maoRow12CycleWord {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : List (Fin n) :=\n  if p x = x then [x] else p.toList x\n\n/-- The Foata word lists cycles with their maxima first, in increasing order of maxima. -/\ndef maoRow12FoataWord {n : ℕ} (p : Perm (Fin n)) : List (Fin n) :=\n  ((Finset.univ.filter (maoRow12CycleMax p)).sort (· ≤ ·)).flatMap (maoRow12CycleWord p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write each cycle with its largest label first, including singleton cycles. Order the cycles by increasing largest label and erase the parentheses to obtain the Foata bijection $F$. Its inverse cuts a one-line word just before each left-to-right maximum. Let $Q^2$ reverse the one-line word and replace each value $a$ by $n+1-a$. Let $I$ take the inverse of a permutation. The ordered action is\n$$\n\\tau=I\\circ F^{-1}\\circ Q^2\\circ F.\n$$",
+      "id": "rotation-and-inversion",
+      "lean_fragment": "/-- The Foata word condition specifies u = F⁻¹(Q²(F(p))). Inversion gives τ(p) = u.symm. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Perm (Fin n)),\n    maoRow12FoataWord u = (maoRow12FoataWord p).reverse.map Fin.rev →\n      maoRow12Lmax p - maoRow12Rmin p = maoRow12Lmax p - maoRow12Lmax u.symm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L(\\pi)$ count the positions $i$ such that $\\pi(j)<\\pi(i)$ for every $j<i$. Let $M(\\pi)$ count the positions $i$ such that $\\pi(i)<\\pi(j)$ for every $j>i$. At $n=0$ both counts are zero.",
+      "id": "record-counts",
+      "lean_fragment": "/-- A left-to-right maximum exceeds every earlier entry. -/\ndef maoRow12Lmax {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => ∀ j, j < i → p j < p i)).card\n\n/-- A right-to-left minimum is smaller than every later entry. -/\ndef maoRow12Rmin {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => ∀ j, i < j → p i < p j)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Table 4, row 12 proposes the telescoping function $f=L$ with constant $c=0$. Does the following pointwise identity hold for every such $n$ and $\\pi$?\n\n$$\nL(\\pi)-M(\\pi)=L(\\pi)-L(\\tau(\\pi)).\n$$",
+      "id": "row-twelve-equation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Perm (Fin n)),\n    maoRow12FoataWord u = (maoRow12FoataWord p).reverse.map Fin.rev →\n      maoRow12Lmax p - maoRow12Rmin p = maoRow12Lmax p - maoRow12Lmax u.symm",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-974c88711875a37a6f2db8a75787951101a0fabc",
+  "reading": {
+    "en": {
+      "contribution": "For each input, L(p) − M(p) = L(p) − L(I(u)). The proposed function is the positive count L and the constant is zero. Proposition 5.8 applied to F(p) gives M(u) = M(p). Every label below u(i) occurs before i exactly when i is a right-to-left minimum of u, so i ↦ u(i) bijects these records with the left-to-right maxima of I(u). Thus L(I(u)) = M(u), which proves the entire row 12 identity. Reverse-complementation sends the same right-to-left minima to left-to-right maxima via i ↦ n + 1 − i. Row 13 therefore has exactly the same pointwise equation.",
+      "credit": "Peter Mao is the sole author of arXiv:2610.40882v1. He proposes the two functions in Table 4 and proves the right-to-left minimum invariance in Proposition 5.8 of the same version. TrureTuring supplies the pinned Foata definitions and lemmas. The independently compiled Solution.lean formalizes the complete pointwise result. https://arxiv.org/html/2610.40882v1#S5.Thmtheorem8 https://arxiv.org/html/2610.40882v1#S7.T4.3.14",
+      "motivation": "Peter Mao identifies an explicit telescoping function for the difference between the two record counts under the rotation–inversion Foatic action.",
+      "statement": "Table 4, row 12 proposes the telescoping function $f=L$ with constant $c=0$. Does the following pointwise identity hold for every such $n$ and $\\pi$?\n\n$$\nL(\\pi)-M(\\pi)=L(\\pi)-L(\\tau(\\pi)).\n$$",
+      "title": "Mao’s Foatic Homomesy, Table 4 row 12, rotation–inversion record identity"
+    },
+    "zh": {
+      "contribution": "第 12 行指定 f = L、c = 0，其中 L 计数从左到右的最大记录。令 u = F⁻¹(Q²(F(p)))。对 F(p) 使用命题 5.8 得 M(u) = M(p)。对 u 求逆或作反转补值，都把从右到左的最小记录对应到从左到右的最大记录，故第 12 行与第 13 行给出同一逐点等式。",
+      "credit": "Peter Mao 在 2026 年 arXiv:2610.40882v1 的表 4 第 12、13 行提出所指定的函数，并在同版命题 5.8 证明所需的记录数不变性。TrureTuring 的固定提交提供 Foata 引理，独立复验的 Lean 解答形式化了完整逐点恒等式。",
+      "motivation": "Peter Mao 为旋转–求逆 Foatic 作用下的两类记录数之差指定了一个伸缩函数。",
+      "statement": "表 4 第 12 行提出伸缩函数 $f=L$，常数 $c=0$。对所有上述 $n$ 和 $\\pi$，下列逐点恒等式是否成立？\n\n$$\nL(\\pi)-M(\\pi)=L(\\pi)-L(\\tau(\\pi)).\n$$",
+      "title": "Peter Mao《Foatic Homomesy》表 4 第 12 行的旋转–求逆记录恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-203909-7B87-MaoFoaticTable4Row12RotationInversionRecords",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the unique empty words agree and both counts vanish. At n = 1 the only label is a record in both directions and both differences vanish.",
+    "correspondence": {
+      "conclusion": "For each input, L(p) − M(p) = L(p) − L(I(u)). The proposed function is the positive count L and the constant is zero.",
+      "correspondence": "Adding one to the Lean labels preserves strict order and commutes with reversal of label order. The Foata word comparison and pinned inverse laws imply existence and uniqueness of the intermediate u at positive sizes. At size zero the words are empty.",
+      "definitions": "Write each cycle from its largest entry, list the cycles by increasing maxima, concatenate their words, and retain fixed points as one-letter cycles. Apply F, then Q², then F⁻¹, then inversion I. The word equality specifies u = F⁻¹(Q²(F(p))). The final argument of L is u.symm. L counts positions larger in value than all earlier positions. M counts positions smaller in value than all later positions. Lean takes both cardinalities in the integers.",
+      "hypotheses": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+      "reviewer": "site-review-rtBAhyTWPhkme3CcB8cCioDLiYNOEGGyB88I86uIFhA",
+      "scope": "The target fixes the function and asserts the pointwise identity at every size. Row 13 changes the outer map to Q² and gives the same L statistic on the output. Rows 10 and 11 use excedance counts and constant n. https://arxiv.org/html/2610.40882v1#S7.T4.3.14",
+      "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7, Table 4 row 12 and caption, printed and PDF p. 36. https://arxiv.org/html/2610.40882v1#S7.T4.3.13"
+    },
+    "dependencies": "The Lean proof identifies the frozen word with canonicalWord and uses label_inverseAt and inverseAt_foataForward to relate a downward edge to an adjacent descent. Both inverse laws identify the word relation with the specified intermediate permutation. https://github.com/the-omega-institute/trureturing/blob/0f32282effa807a75103fd2a4049cebab2bf2f71/D5/S3/Combinatorics/FundamentalBijection/MaoFoatic.lean#L302-L420",
+    "domains": "Every integer n ≥ 0 and every permutation p of the labels 1 through n. The Lean index i corresponds to the paper label i + 1.",
+    "nonvacuity": "On one-based labels p = 231 gives F(p) = 312 and Q²(F(p)) = 231. The inverse Foata word gives u = 321. Here L(p) = 2, M(p) = 1, L(I(u)) = 1, and both differences are 1.",
+    "preparer": "site-publication-974c88711875a37a6f2db8a75787951101a0fabc",
+    "reviewer": "site-review-rtBAhyTWPhkme3CcB8cCioDLiYNOEGGyB88I86uIFhA",
+    "source_sha256": "ce6f6e386ef6b5e66f12823bb8eba209b2443b276bb697e2b3dadf0345eeb7df",
+    "target_digest": "d2baf795d77c6edc97997c18d5de68ff5c68e477e924c301ebc3aa53343f9151"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "Section 7, Table 4, row 12 and caption, printed and PDF p. 36. The list is introduced on p. 35.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao states this function in Table 4. Proposition 5.8 in the same version gives M(u) = M(π) for u = F⁻¹(Q²(F(π))). Transposing the permutation plot by inversion sends every right-to-left minimum of u to a left-to-right maximum of I(u), yielding L(τ(π)) = M(π). The empty permutation has zero records. The present Lean proof formalizes the full pointwise identity using the fixed TrureTuring Foata lemmas.",
+    "revision": "974c88711875a37a6f2db8a75787951101a0fabc",
+    "sha256": "ce6f6e386ef6b5e66f12823bb8eba209b2443b276bb697e2b3dadf0345eeb7df"
+  },
+  "source_digest": "ce6f6e386ef6b5e66f12823bb8eba209b2443b276bb697e2b3dadf0345eeb7df",
+  "sources": {
+    "README.md": {
+      "sha256": "ce6f6e386ef6b5e66f12823bb8eba209b2443b276bb697e2b3dadf0345eeb7df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Cycle.Concrete\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Data.Fin.Rev\n\nopen Equiv Equiv.Perm\n\n/-- The representative of a cycle is its largest label. -/\ndef maoRow12CycleMax {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : Prop :=\n  ∀ y, p.SameCycle x y → y ≤ x\n\ninstance {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : Decidable (maoRow12CycleMax p x) := by\n  unfold maoRow12CycleMax\n  infer_instance\n\n/-- The cycle starting at the given label, including singleton cycles. -/\ndef maoRow12CycleWord {n : ℕ} (p : Perm (Fin n)) (x : Fin n) : List (Fin n) :=\n  if p x = x then [x] else p.toList x\n\n/-- The Foata word lists cycles with their maxima first, in increasing order of maxima. -/\ndef maoRow12FoataWord {n : ℕ} (p : Perm (Fin n)) : List (Fin n) :=\n  ((Finset.univ.filter (maoRow12CycleMax p)).sort (· ≤ ·)).flatMap (maoRow12CycleWord p)\n\n/-- A left-to-right maximum exceeds every earlier entry. -/\ndef maoRow12Lmax {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => ∀ j, j < i → p j < p i)).card\n\n/-- A right-to-left minimum is smaller than every later entry. -/\ndef maoRow12Rmin {n : ℕ} (p : Perm (Fin n)) : ℤ :=\n  (Finset.univ.filter (fun i => ∀ j, i < j → p i < p j)).card\n\n/-- The Foata word condition specifies u = F⁻¹(Q²(F(p))). Inversion gives τ(p) = u.symm. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p u : Perm (Fin n)),\n    maoRow12FoataWord u = (maoRow12FoataWord p).reverse.map Fin.rev →\n      maoRow12Lmax p - maoRow12Rmin p = maoRow12Lmax p - maoRow12Lmax u.symm\n",
+    "state": "preparing",
+    "target_digest": "d2baf795d77c6edc97997c18d5de68ff5c68e477e924c301ebc3aa53343f9151"
+  },
+  "target_id": "proposition"
+}
