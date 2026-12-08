@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-203909-7B87-MaoFoaticTable4Row12RotationInversionRecords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Table 4, row 12 proposes the telescoping function $f=L$ with constant $c=0$. Does the following pointwise identity hold for every such $n$ and $\\pi$?\n\n$$\nL(\\pi)-M(\\pi)=L(\\pi)-L(\\tau(\\pi)).\n$$",
+          "title": "Mao’s Foatic Homomesy, Table 4 row 12, rotation–inversion record identity",
+          "value": "This identifies an explicit difference at each permutation. Summing the differences on any orbit of the rotation–inversion Foatic action gives equal average counts of the two types of records."
+        },
+        "zh": {
+          "statement": "表 4 第 12 行提出伸缩函数 $f=L$，常数 $c=0$。对所有上述 $n$ 和 $\\pi$，下列逐点恒等式是否成立？\n\n$$\nL(\\pi)-M(\\pi)=L(\\pi)-L(\\tau(\\pi)).\n$$",
+          "title": "Peter Mao《Foatic Homomesy》表 4 第 12 行的旋转–求逆记录恒等式",
+          "value": "指定函数在每个置换处给出记录数之差。沿旋转–求逆 Foatic 作用的任一轨道求和，两类记录数的轨道平均值相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Mao"
+        ],
+        "locator": "Section 7, Table 4, row 12 and caption, printed and PDF p. 36. The list is introduced on p. 35.",
+        "path": "README.md",
+        "prior_credit": "Peter Mao states this function in Table 4. Proposition 5.8 in the same version gives M(u) = M(π) for u = F⁻¹(Q²(F(π))). Transposing the permutation plot by inversion sends every right-to-left minimum of u to a left-to-right maximum of I(u), yielding L(τ(π)) = M(π). The empty permutation has zero records. The present Lean proof formalizes the full pointwise identity using the fixed TrureTuring Foata lemmas.",
+        "revision": "974c88711875a37a6f2db8a75787951101a0fabc",
+        "sha256": "ce6f6e386ef6b5e66f12823bb8eba209b2443b276bb697e2b3dadf0345eeb7df"
+      },
+      "state": "preparing",
+      "target_digest": "d2baf795d77c6edc97997c18d5de68ff5c68e477e924c301ebc3aa53343f9151"
+    }
+  }
 }
